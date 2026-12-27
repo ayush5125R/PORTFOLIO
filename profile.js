@@ -19,39 +19,3 @@ const profile = {
  {name:"Wastewise",description:"A database-backed dashboard for Greater Noida that uses synthetic data to chart wet, dry, sanitary and special-care waste. It also shows community coverage, industrial waste, e-waste and alerts.",pendingRepo:root+"AI-Based-Community-Waste-Analytics-Dashboard-"}
  ]
 };
-
-profile.archive = [
-  {
-    "name": "LeetCode Solutions",
-    "repo": "https://github.com/ayush5125R/leetcode_questions",
-    "description": "C++"
-  },
-  {
-    "name": "CSE Semester 5",
-    "repo": "https://github.com/ayush5125R/2024-28_AyushRaj_2410031288_5th_CSE24",
-    "description": "Coursework"
-  },
-  {
-    "name": "Data Mining",
-    "repo": "https://github.com/ayush5125R/data_mining",
-    "description": "Python"
-  },
-  {
-    "name": "College Chatbot · BTP",
-    "repo": "https://github.com/ayush5125R/BTP2CSE199",
-    "description": "HTML"
-  },
-  {
-    "name": "Database Management",
-    "repo": "https://github.com/ayush5125R/DBMS-2CSE24",
-    "description": "Coursework"
-  },
-  {
-    "name": "PABL Coursework",
-    "repo": "https://github.com/ayush5125R/PABL-2CSE24",
-    "description": "Python"
-  }
-];
-
-
-

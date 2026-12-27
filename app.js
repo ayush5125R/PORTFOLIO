@@ -31,16 +31,9 @@ document.querySelectorAll(".social").forEach(box => {
     else if (!p.name || p.name==="Your Name") add(box,"span",label+" · pending");
   }
 });
-let projects = [...p.projects,...p.archive], expanded = false;
-const toggle = $("button");
-function render() {
+function renderProjects() {
   $("#grid").replaceChildren();
-  toggle.hidden = projects.length <= 3;
-  toggle.textContent = expanded ? "Show less ↑" : "All projects ("+projects.length+") ↓";
-  toggle.setAttribute("aria-expanded",expanded);
-  const sample = !projects.length;
-  const list = sample ? ["Orbit","Forma","Pulse"].map(name=>({name,description:"Sample project"})) : projects;
-  for (const [index,item] of list.slice(0,expanded?list.length:3).entries()) {
+  for (const [index,item] of p.projects.entries()) {
     const card = add($("#grid"),"article","");
     const url = item.url || item.repo;
     const face = add(card,url?"a":"div","",url);
@@ -53,38 +46,18 @@ function render() {
     if(item.url && item.repo) add(card,"a","Source ↗",item.repo);
   }
 }
-toggle.onclick=()=>{expanded=!expanded;render();if(!expanded) $("#work").scrollIntoView()};
-async function loadProjects() {
-  render();
-  if (!user) return;
-  const status=$("#status");
-  status.textContent="Loading public repositories…";
-  try {
-    const repos=[];
-    for(let page=1;;page++) {
-      const response=await fetch("https://api.github.com/users/"+encodeURIComponent(user)+"/repos?sort=updated&per_page=100&page="+page);
-      if(!response.ok) throw Error();
-      const batch=await response.json();
-      repos.push(...batch);
-      if(batch.length<100) break;
-    }
-    const featured=new Set(projects.flatMap(x=>[x.repo,x.url]).filter(Boolean).map(s=>s.toLowerCase().replace(/\/$/,"")));
-    for(const r of repos) {
-      const pending = projects.find(item => item.pendingRepo === r.html_url);
-      if (pending) {
-        if (r.size > 0) pending.repo = r.html_url;
-        continue;
+
+renderProjects();
+// Enable a pending project link once its repository has content.
+for (const item of p.projects.filter(project => project.pendingRepo)) {
+  const path = new URL(item.pendingRepo).pathname;
+  fetch("https://api.github.com/repos" + path)
+    .then(response => response.ok ? response.json() : null)
+    .then(repo => {
+      if (repo?.size > 0) {
+        item.repo = item.pendingRepo;
+        renderProjects();
       }
-      if (r.name === "my_resume" || featured.has(r.html_url.toLowerCase())) continue;
-      projects.push({name:r.name,description:r.description,language:r.language,repo:r.html_url,url:/^https?:\/\//i.test(r.homepage)?r.homepage:null});
-    }
-    status.textContent=projects.length?"":"No public projects yet.";
-    render();
-  } catch {
-    status.textContent="Showing saved projects. ";
-    add(status,"a","View GitHub ↗",links.GitHub);
-  }
+    })
+    .catch(() => {}); // Keep the project visible offline.
 }
-loadProjects();
-
-
