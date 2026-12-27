@@ -16,6 +16,6 @@ const profile = {
  projects:[
  {name:"AI Chatbot for College Enquiry",cover:"Enquiry AI",description:"Answers college questions using the Google Gemini API and structured context. A Node.js and Express backend provides offline responses when the API is unavailable.",repo:root+"Ai-Chatbot-for-college-enquiry"},
  {name:"Hospital Management System",cover:"Hospital DB",description:"Connects patients, doctors, departments and appointments in MariaDB using XAMPP. I normalized the schema through BCNF and wrote SQL reports using joins and aggregation.",repo:root+"Hospital_management_system_"},
- {name:"Wastewise",description:"A database-backed dashboard for Greater Noida that uses synthetic data to chart wet, dry, sanitary and special-care waste. It also shows community coverage, industrial waste, e-waste and alerts.",pendingRepo:root+"AI-Based-Community-Waste-Analytics-Dashboard-"}
+ {name:"Wastewise",description:"A database-backed dashboard for Greater Noida that uses synthetic data to chart wet, dry, sanitary and special-care waste. It also shows community coverage, industrial waste, e-waste and alerts.",pendingRepo:root+"AI-Based-Community-Waste-Analytics-Dashboard"}
  ]
 };
