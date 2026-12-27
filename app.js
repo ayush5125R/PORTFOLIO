@@ -48,16 +48,3 @@ function renderProjects() {
 }
 
 renderProjects();
-// Enable a pending project link once its repository has content.
-for (const item of p.projects.filter(project => project.pendingRepo)) {
-  const path = new URL(item.pendingRepo).pathname;
-  fetch("https://api.github.com/repos" + path)
-    .then(response => response.ok ? response.json() : null)
-    .then(repo => {
-      if (repo?.size > 0) {
-        item.repo = item.pendingRepo;
-        renderProjects();
-      }
-    })
-    .catch(() => {}); // Keep the project visible offline.
-}
