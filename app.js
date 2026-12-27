@@ -18,11 +18,11 @@ $("#portrait").src = p.portrait;
 $("#role").textContent = p.role;
 $("#bio").textContent = p.bio;
 $("#summary").textContent = p.about || p.bio;
-for (const [label, entries] of [["Education",p.education],["Experience",p.experience]]) {
-  if (entries.length) add($("#about div"), "strong", label);
-  entries.forEach(item => add($("#about div"),"p",item));
+p.education.forEach((entry,index) => add($("#education"),[0,3,5].includes(index) ? "strong" : "p",entry));
+for (const [group, skills] of Object.entries(p.skills)) {
+  add($("#skills"),"strong",group);
+  skills.forEach(skill => add($("#skills"),"span",skill));
 }
-p.skills.forEach(skill => add($("#skills"),"span",skill));
 const user = p.github.trim().replace(/^https?:\/\/(www\.)?github\.com\//i,"").split("/")[0];
 const links = {GitHub:user && "https://github.com/"+user,LinkedIn:p.linkedin,Email:p.email && "mailto:"+p.email,...p.links};
 document.querySelectorAll(".social").forEach(box => {
@@ -69,7 +69,13 @@ async function loadProjects() {
       if(batch.length<100) break;
     }
     const featured=new Set(projects.flatMap(x=>[x.repo,x.url]).filter(Boolean).map(s=>s.toLowerCase().replace(/\/$/,"")));
-    for(const r of repos) if(r.name==="AI-Based-Community-Waste-Analytics-Dashboard-" && r.size>0){projects[2].repo=r.html_url;} else if(r.name!=="AI-Based-Community-Waste-Analytics-Dashboard-" && r.name!=="my_resume" && !featured.has(r.html_url.toLowerCase())) {
+    for(const r of repos) {
+      const pending = projects.find(item => item.pendingRepo === r.html_url);
+      if (pending) {
+        if (r.size > 0) pending.repo = r.html_url;
+        continue;
+      }
+      if (r.name === "my_resume" || featured.has(r.html_url.toLowerCase())) continue;
       projects.push({name:r.name,description:r.description,language:r.language,repo:r.html_url,url:/^https?:\/\//i.test(r.homepage)?r.homepage:null});
     }
     status.textContent=projects.length?"":"No public projects yet.";
